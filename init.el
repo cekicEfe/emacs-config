@@ -1,5 +1,6 @@
 (add-to-list 'package-archives '("melpa-stable" . "https://stable.melpa.org/packages/") t)
 
+
 ;(require 'nerd-icons)
 ;(require 'catppuccin-theme)
 ;(require 'multiple-cursors)
@@ -20,6 +21,7 @@
 (require 'use-package)
 (setq use-package-always-ensure t)   ; implies :ensure t for every use-package
 
+(use-package slime)
 (use-package ag)
 (use-package company)
 (use-package consult)
@@ -39,6 +41,8 @@
 (use-package transpose-frame)
 (use-package undo-tree)
 (use-package xclip)
+
+(setq inferior-lisp-program "sbcl")
 
 (load-file "~/.emacs.d/display-config.el")
 (load-file "~/.emacs.d/keybindings.el")
@@ -99,7 +103,8 @@
  '(package-selected-packages
    '(ag company consult consult-ag docker embark embark-consult magit
         markdown-mode move-text multiple-cursors nerd-icons nix-mode
-        nix-ts-mode qml-mode sed-mode transpose-frame undo-tree xclip)))
+        nix-ts-mode qml-mode racket-mode sed-mode slime
+        transpose-frame undo-tree xclip xterm-color)))
 
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
