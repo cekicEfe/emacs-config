@@ -50,6 +50,8 @@
 (global-undo-tree-mode)
 (setq undo-tree-auto-save-history nil)
 
+(add-to-list 'exec-path (expand-file-name "~/.dotnet/tools"))
+(add-hook 'csharp-mode-hook 'eglot-ensure)
 (add-hook 'c-mode-hook 'eglot-ensure)
 (add-hook 'c++-mode-hook 'eglot-ensure)
 
