@@ -1,16 +1,5 @@
 (add-to-list 'package-archives '("melpa-stable" . "https://stable.melpa.org/packages/") t)
 
-
-;(require 'nerd-icons)
-;(require 'catppuccin-theme)
-;(require 'multiple-cursors)
-;(require 'company)
-;(require 'xclip)
-;(require 'magit)
-;(require 'move-text)
-;(require 'undo-tree)
-;(require 'docker)
-
 (require 'package)
 (setq package-archives
       '(("gnu"    . "https://elpa.gnu.org/packages/")
@@ -21,8 +10,10 @@
 (require 'use-package)
 (setq use-package-always-ensure t)   ; implies :ensure t for every use-package
 
+(use-package eat)
 (use-package slime)
 (use-package ag)
+(use-package wgrep-ag)
 (use-package company)
 (use-package consult)
 (use-package consult-ag)
@@ -54,6 +45,8 @@
 (add-hook 'csharp-mode-hook 'eglot-ensure)
 (add-hook 'c-mode-hook 'eglot-ensure)
 (add-hook 'c++-mode-hook 'eglot-ensure)
+
+(global-auto-revert-mode 1)
 
 (setq ag-arguments (append ag-arguments '("--skip-vcs-ignores")))
 (setq mc/always-run-for-all t)
@@ -103,10 +96,10 @@
  ;; If there is more than one, they won't work right.
  '(inhibit-startup-screen t)
  '(package-selected-packages
-   '(ag company consult consult-ag docker embark embark-consult magit
-        markdown-mode move-text multiple-cursors nerd-icons nix-mode
-        nix-ts-mode qml-mode racket-mode sed-mode slime
-        transpose-frame undo-tree xclip xterm-color)))
+   '(ag company consult consult-ag diff-hl docker eat embark
+        embark-consult magit markdown-mode move-text multiple-cursors
+        nerd-icons nix-mode nix-ts-mode qml-mode racket-mode sed-mode
+        slime transpose-frame undo-tree wgrep-ag xclip xterm-color)))
 
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
